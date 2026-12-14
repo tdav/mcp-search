@@ -1,0 +1,68 @@
+# SearXNG configuration tuned for self-hosted localhost usage behind mcp-search on Oracle Cloud (OCI)
+use_default_settings: true
+
+general:
+  instance_name: "mcp-search-searxng"
+  enable_metrics: false
+
+search:
+  safe_search: 1
+  autocomplete: ""
+  default_lang: "auto"
+  # CRITICAL: Enable JSON format for mcp-search API queries
+  formats:
+    - html
+    - json
+
+server:
+  # Bind strictly to localhost — never expose SearXNG directly to the internet
+  bind_address: "127.0.0.1"
+  port: 8888
+  # Replace with a random 64-char hex secret: `openssl rand -hex 32`
+  secret_key: "REPLACE_WITH_OPENSSL_RAND_HEX_32"
+  # Disable SearXNG's public IP rate limiter because mcp-search handles auth, caching & rate limits
+  limiter: false
+  image_proxy: false
+
+outgoing:
+  request_timeout: 6.0
+  max_request_timeout: 12.0
+  pool_connections: 100
+  pool_maxsize: 20
+  enable_http2: true
+  # Optional: If your Oracle Cloud IP gets rate-limited by specific engines,
+  # route outgoing SearXNG traffic through a proxy:
+  # proxies:
+  #   all://:
+  #     - socks5h://127.0.0.1:1080
+
+# Enable resilient engines that work reliably from cloud datacenter IPs
+engines:
+  - name: duckduckgo
+    disabled: false
+  - name: startpage
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: qwant
+    disabled: false
+  - name: mojeek
+    disabled: false
+  - name: wikipedia
+    disabled: false
+  - name: github
+    disabled: false
+  - name: stackoverflow
+    disabled: false
+  - name: arxiv
+    disabled: false
+  - name: bing news
+    disabled: false
+  - name: duckduckgo news
+    disabled: false
+  - name: duckduckgo images
+    disabled: false
+  - name: bing images
+    disabled: false
+  - name: youtube
+    disabled: false
